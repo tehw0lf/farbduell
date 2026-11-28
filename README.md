@@ -11,6 +11,7 @@ A color based card game – free, ad-free and configurable. Installable as a PWA
 - **Draw until you match**: draw cards until a playable one comes up
 - **Turn time limit**: off (default) / 30 / 60 / 90 s – time runs out, a card is drawn automatically
 - 2-player rule: reverse acts like skip
+- **Christmas design**: appears from the first Advent Sunday to 6 January, can be switched off
 
 ## License
 

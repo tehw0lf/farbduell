@@ -11,6 +11,9 @@
   import Table from "./lib/components/Table.svelte";
   import Hand from "./lib/components/Hand.svelte";
   import Modals from "./lib/components/Modals.svelte";
+  import Garland from "./lib/components/Garland.svelte";
+  import Snow from "./lib/components/Snow.svelte";
+  import { isFestive } from "./lib/season.ts";
 
   /* Heute lokal – für Multiplayer wird hier ein RemoteAdapter eingesetzt. */
   const adapter = new LocalAdapter();
@@ -30,13 +33,44 @@
 
   const t = $derived(TRANSLATIONS[settings.lang]);
 
+  /* ---------- Weihnachtsdesign ---------- */
+
+  const CELEBRATION_MS = 3500;
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const defaultThemeColor = themeColor?.getAttribute("content") ?? "";
+  let season = $state(isFestive(new Date()));
+  let celebrating = $state(false);
+  let celebrationTimer: ReturnType<typeof setTimeout> | null = null;
+  const festive = $derived(season && settings.festive);
+
+  $effect(() => {
+    // das Theme mitlesen: es bestimmt die Hintergrundfarbe
+    document.documentElement.dataset.theme = settings.theme;
+    if (festive) document.documentElement.dataset.season = "winter";
+    else delete document.documentElement.dataset.season;
+    const winter = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+    themeColor?.setAttribute("content", festive ? winter : defaultThemeColor);
+  });
+
+  function celebrate() {
+    celebrating = true;
+    if (celebrationTimer) clearTimeout(celebrationTimer);
+    celebrationTimer = setTimeout(() => (celebrating = false), CELEBRATION_MS);
+  }
+
   /* ---------- Lifecycle ---------- */
 
   onMount(() => {
     applyTheme(settings.theme);
     adapter.onError = (code) => toast(t.errors[code]);
+    // Beim Wiederherstellen kommen alte Ereignisse mit: dafür kein Schauer
+    let restoring = adapter.hasRestoredGame;
     const unsub = adapter.subscribe((v) => {
       view = v;
+      if (!restoring && v.events.some((ev) => ev.kind === "won" && ev.player === v.you)) {
+        celebrate();
+      }
+      restoring = false;
       for (const ev of v.events) handleEvent(v, ev);
       manageTimer(v);
     });
@@ -49,6 +83,7 @@
       unsub();
       adapter.destroy();
       stopTicker();
+      if (celebrationTimer) clearTimeout(celebrationTimer);
     };
   });
 
@@ -266,6 +301,8 @@
   }
 </script>
 
+<svelte:document onvisibilitychange={() => (season = isFestive(new Date()))} />
+
 <header>
   <div class="logo" aria-label="Farbduell">Farb<span>duell</span></div>
   <div class="header-actions">
@@ -287,6 +324,12 @@
     <div class="badge" aria-live="off">{t.noTimeLimit}</div>
   </div>
 </header>
+
+{#if festive}
+  <Garland />
+  <Snow />
+  {#if celebrating}<Snow burst />{/if}
+{/if}
 
 <main>
   {#if view}

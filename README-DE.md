@@ -9,6 +9,7 @@ Das farbbasierte Kartenspiel – kostenlos, werbefrei und konfigurierbar. Als PW
 - **Ziehen, bis es passt**
 - **Zeitlimit pro Zug**: aus (Standard) / 30 / 60 / 90 s – läuft die Zeit ab, wird automatisch gezogen
 - 2-Spieler-Sonderregel: Richtungswechsel wirkt wie Aussetzen
+- **Weihnachtsdesign**: erscheint vom 1. Advent bis 6. Januar, abschaltbar
 
 ## Lizenz
 
