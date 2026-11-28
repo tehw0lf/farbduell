@@ -285,6 +285,23 @@
       {/each}
     </div>
 
+    <div class="set-label" id="festive-label">{t.festive}</div>
+    <div class="btn-row" role="group" aria-labelledby="festive-label">
+      <button
+        class="btn"
+        class:active={settings.festive}
+        aria-pressed={settings.festive}
+        onclick={() => onsettings({ festive: true })}
+      >{t.festiveAuto}</button>
+      <button
+        class="btn"
+        class:active={!settings.festive}
+        aria-pressed={!settings.festive}
+        onclick={() => onsettings({ festive: false })}
+      >{t.festiveOff}</button>
+    </div>
+    <p class="hint">{t.festiveHint}</p>
+
     <div class="set-label" id="sound-label">{t.sound}</div>
     <div class="btn-row" role="group" aria-labelledby="sound-label">
       <button

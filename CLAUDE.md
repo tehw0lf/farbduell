@@ -48,6 +48,15 @@ Pure reducer with no DOM, no timers, no side effects. The RNG state (`mulberry32
 
 Svelte 5 components. `App.svelte` wires the adapter to the UI and manages toasts and the optional turn timer. Settings (bot count, rules, theme, time limit) are persisted to `localStorage` via `src/lib/settings.ts`.
 
+## Season
+
+From the first Advent Sunday through 6 January (`src/lib/season.ts`) the app shows
+a winter design unless it is switched off in the settings. `data-season="winter"`
+on `<html>` switches the variables and card backs in `app.css`. Keep it purely
+visual: card colours stay as they are, the snow stays behind the game and catches
+no taps, and motion respects `prefers-reduced-motion`. A test checks the contrast
+of both winter palettes.
+
 ## Multiplayer roadmap
 
 The engine is designed for a future `RemoteAdapter` (WebSocket). The server would import the same `src/lib/engine/` files, hold `GameState` per room, apply `reduce()` authoritatively, and broadcast `playerView(state, i)` to each client. See the README for the full roadmap.

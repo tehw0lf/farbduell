@@ -141,6 +141,10 @@ export const TRANSLATIONS = {
     timeLimitHint:
       "Läuft die Zeit ab, ziehst du automatisch eine Karte. Standard: kein Limit.",
     language: "Sprache",
+    festive: "Weihnachtsdesign",
+    festiveAuto: "Automatisch",
+    festiveOff: "Aus",
+    festiveHint: "Erscheint vom 1. Advent bis 6. Januar.",
     sound: "Sound",
     soundOn: "An",
     soundOff: "Aus",
@@ -287,6 +291,10 @@ export const TRANSLATIONS = {
     timeLimitHint:
       "When time runs out, a card is drawn automatically. Default: no limit.",
     language: "Language",
+    festive: "Christmas design",
+    festiveAuto: "Automatic",
+    festiveOff: "Off",
+    festiveHint: "Shown from the first Advent Sunday to 6 January.",
     sound: "Sound",
     soundOn: "On",
     soundOff: "Off",

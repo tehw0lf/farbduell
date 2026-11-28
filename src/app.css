@@ -41,6 +41,50 @@ html[data-theme="dark"] {
   --logo-accent: var(--gold);
 }
 
+/* Weihnachtsdesign: verschneiter Tag. Die Kartenfarben bleiben unverändert. */
+html[data-season="winter"] {
+  --bg: #dce9f7;
+  --bg-deco: linear-gradient(#f4f9ff, transparent 40%);
+  --surface: #ffffff;
+  --surface-2: #eef5fc;
+  --surface-2-h: #e0edf9;
+  --line: rgba(23, 37, 63, 0.16);
+  --text: #17253f;
+  --muted: #40527a;
+  --logo-accent: #1f4e96;
+  --snow: #ffffff;
+  --wire: #40527a;
+}
+
+/* Weihnachtsdesign: Winternacht */
+html[data-season="winter"][data-theme="dark"] {
+  --bg: #0f1d3a;
+  /* warmes Licht von oben */
+  --bg-deco: radial-gradient(900px 360px at 50% -80px, rgba(255, 201, 92, 0.28), transparent 70%);
+  --surface: #182a4f;
+  --surface-2: #22355e;
+  --surface-2-h: #2c4170;
+  --line: rgba(255, 255, 255, 0.14);
+  --text: #f2f6ff;
+  --muted: #b4c4e8;
+  --logo-accent: #ffc95c;
+  --snow: rgba(255, 255, 255, 0.75);
+  --wire: #7588b5;
+}
+
+/* Kartenrückseiten mit Schneeflocke */
+html[data-season="winter"] .card.back,
+html[data-season="winter"] .card-back {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/svg%3E") center / 62% no-repeat,
+    linear-gradient(160deg, #3f74c4, #173a75);
+  border-color: #cfe3f5;
+}
+
+html[data-season="winter"] .card.back::after {
+  content: none;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
