@@ -14,3 +14,16 @@ test("Einstellungen verlinken Impressum und Datenschutz in neuem Tab", () => {
     { label: "Datenschutz", href: "https://legal.tehwolf.de/datenschutz", ...external },
   ]);
 });
+
+test("Am Rundenende sind die Einstellungen und damit die Rechtslinks erreichbar", () => {
+  const modals = readFileSync("src/lib/components/Modals.svelte", "utf-8");
+  const endPanel = modals.slice(
+    modals.indexOf("<!-- Rundenende -->"),
+    modals.indexOf("<!-- Einstellungen -->"),
+  );
+  assert.match(endPanel, /<button [^>]*onclick=\{onopensettings\}[^>]*>\{t\.settings\}<\/button>/);
+  assert.match(
+    readFileSync("src/App.svelte", "utf-8"),
+    /onopensettings=\{\(\) => \(settingsOpen = true\)\}/,
+  );
+});
