@@ -335,6 +335,11 @@
     </div>
     <div class="panel-footer">
       <button class="btn" onclick={onclosesettings}>{t.close}</button>
+      <!-- Absichtlich in jeder Sprache deutsch -->
+      <div class="legal">
+        <a href="https://legal.tehwolf.de/impressum" target="_blank" rel="noopener noreferrer">Impressum</a>
+        <a href="https://legal.tehwolf.de/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutz</a>
+      </div>
     </div>
   </div>
 </div>
@@ -380,10 +385,30 @@
   }
   .panel-footer {
     flex: 0 0 auto;
-    padding: 12px 22px 18px;
+    padding: 12px 22px 8px;
     border-top: 1px solid var(--line);
   }
   .panel-footer .btn { width: 100%; }
+  .legal {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 4px;
+  }
+  .legal a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 8px;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  .legal a:hover { color: var(--text); }
+  .legal a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: -2px;
+    border-radius: 8px;
+  }
   @keyframes shake {
     0%, 100% { transform: translateX(0); }
     20%       { transform: translateX(-8px); }
