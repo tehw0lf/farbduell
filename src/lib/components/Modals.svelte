@@ -17,13 +17,14 @@
     onplaydrawn: () => void;
     onkeepdrawn: () => void;
     onnewround: () => void;
+    onopensettings: () => void;
     onsettings: (patch: Partial<Settings>) => void;
     onclosesettings: () => void;
   }
   let {
     view, settings, colorPickCard, settingsOpen,
     oncolor, oncolorcancel, onplaydrawn, onkeepdrawn,
-    onnewround, onsettings, onclosesettings,
+    onnewround, onopensettings, onsettings, onclosesettings,
   }: Props = $props();
 
   const t = $derived(TRANSLATIONS[settings.lang]);
@@ -60,7 +61,8 @@
     if (drawnOpen) focusPanel(drawnPanel);
   });
   $effect(() => {
-    if (endOpen) focusPanel(endPanel);
+    // auch nach dem Schließen der Einstellungen, die darüber liegen
+    if (endOpen && !settingsOpen) focusPanel(endPanel);
   });
   $effect(() => {
     if (settingsOpen) focusPanel(settingsPanel);
@@ -155,7 +157,7 @@
   class="overlay"
   class:show={endOpen}
   role="presentation"
-  inert={!endOpen || undefined}
+  inert={!endOpen || settingsOpen || undefined}
   onkeydown={(e) => trapFocus(e, endPanel)}
   onclick={(e) => { if (e.target === e.currentTarget) shake("end"); }}
 >
@@ -172,8 +174,9 @@
       {youWon ? t.youWon : t.opponentWon(view?.players[view.winner ?? 0].name ?? "")}
     </h2>
     <p>{youWon ? t.youWonHint : t.opponentWonHint}</p>
-    <div class="btn-row">
+    <div class="btn-row end-actions">
       <button class="btn primary" onclick={onnewround}>{t.newRound}</button>
+      <button class="btn" onclick={onopensettings} aria-haspopup="dialog">{t.settings}</button>
     </div>
   </div>
 </div>
@@ -443,6 +446,8 @@
     gap: 10px;
   }
   .btn-grid .btn { width: 100%; }
+  /* nebeneinander auch auf schmalen Geräten, sonst volle Breite */
+  .end-actions .btn { flex: 1; padding-inline: 8px; }
   .spaced { margin-top: 14px; }
   .drawn-slot { display: grid; place-items: center; margin-bottom: 16px; }
   .set-label {

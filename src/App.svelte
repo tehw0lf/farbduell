@@ -414,6 +414,7 @@
   onplaydrawn={onPlayDrawn}
   onkeepdrawn={onKeepDrawn}
   onnewround={onNewRound}
+  onopensettings={() => (settingsOpen = true)}
   onsettings={onSettings}
   onclosesettings={() => (settingsOpen = false)}
 />
